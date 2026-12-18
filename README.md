@@ -9,10 +9,10 @@ Conversion is handled by the Rust [`lonlat_bng`](https://github.com/urschrei/lon
 - `uv add convertbng`
 - `pip install convertbng`
 
-Pre-built wheels are published for every supported platform (see [Supported Platforms](#supported-platforms)), so the commands above install a ready-to-use binary and compile nothing.
+Pre-built wheels are published for all supported platforms (see [Supported Platforms](#supported-platforms)).
 
 ## How the package is built
-Coordinate conversion is performed by the Rust [`lonlat_bng`](https://github.com/urschrei/lonlat_bng) crate. `convertbng` is a [PyO3](https://pyo3.rs) extension module that depends on it directly, built with [maturin](https://www.maturin.rs). Each wheel contains a single compiled extension module, and no separate shared library.
+Coordinate conversion is performed by the Rust [`lonlat_bng`](https://github.com/urschrei/lonlat_bng) crate. `convertbng` is a [PyO3](https://pyo3.rs) extension module.
 
 ## Building from the source distribution (sdist)
 Installing a wheel is the supported path for the platforms listed below. On any other platform, `pip` and `uv` will build the sdist, which requires a [Rust toolchain](https://rustup.rs).
@@ -170,7 +170,7 @@ WGS84 and ETRS89 coordinates use the GRS80 ellipsoid, whereas OSGB36 uses the Ai
 [![OSTN15](ostn002_s.gif)]( "OSTN15")
 
 ## Implementation
-The extension module is defined in [`src/lib.rs`](src/lib.rs). It copies each input into a Rust `Vec<f64>` (reading NumPy arrays and other float64 buffers directly), releases the GIL, and converts the coordinates in parallel using `lonlat_bng`'s threaded functions. The results are handed to NumPy without a further copy.
+The extension module is defined in [`src/lib.rs`](src/lib.rs). It copies each input into a Rust `Vec<f64>` (reading NumPy arrays and other float64 buffers directly), releases the GIL, and converts the coordinates in parallel using `lonlat_bng`'s threaded functions. The results are returned to NumPy without a further copy.
 
 # Building for local development
 You need a Rust toolchain. See [Installing for local development](#installing-for-local-development) above for the steps.
